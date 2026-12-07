@@ -174,7 +174,7 @@ int main() {
 ### Output Unguided 1 :
 
 ##### Output 1
-![Screenshot Output Unguided 1](https://github.com/ahmassaid/laprak_strukturdata/blob/main/MODUL8/UNGUIDED3/output_unguided3.png)
+![Screenshot Output Unguided 1](https://github.com/ahmassaid/laprak_strukturdata/blob/main/MODUL10/output_modul10.png)
 
 File `main.cpp` adalah program utama yang memakai fungsi-fungsi di atas. Variabel `root` dibuat dengan nilai awal `Nil`, lalu tujuh data (6, 4, 7, 2, 5, 1, 3) disisipkan berurutan sehingga membentuk tree dengan 6 sebagai akar. Program kemudian mencetak isi tree dalam tiga urutan. Hasil inorder selalu terurut naik (1 - 2 - 3 - 4 - 5 - 6 - 7), preorder menghasilkan 6 - 4 - 2 - 1 - 3 - 5 - 7, dan postorder menghasilkan 1 - 3 - 2 - 5 - 4 - 7 - 6. Setelah itu ditampilkan jumlah node sebanyak 7, total nilai 28, dan kedalaman tree 4 tingkat.
 
