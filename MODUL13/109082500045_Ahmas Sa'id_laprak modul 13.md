@@ -1293,9 +1293,9 @@ int main() {
 ### Output Unguided 1 :
 
 ##### Output 1
-![Screenshot Output Unguided 1_1](https://github.com/ahmassaid/laprak_strukturdata/blob/main/MODUL8/UNGUIDED1/output_unguided1.png)
+![Screenshot Output Unguided 1_1](https://github.com/ahmassaid/laprak_strukturdata/blob/main/MODUL13/UNGUIDED2/output_unguided2.png)
 
-Program ini mengimplementasikan queue statis dengan mekanisme Alternatif 1, yaitu head selalu tetap di indeks 0 (diam) dan tail bergerak. Saat dequeue, seluruh elemen digeser ke kiri sehingga elemen pertama terhapus dan tail berkurang. Queue kosong ditandai dengan head = -1 dan tail = -1. Pada output, terlihat posisi head selalu 0 saat queue tidak kosong, sedangkan tail berubah sesuai jumlah elemen.
+Program ini mengimplementasikan seluruh fungsi pada multilist.h. List induk dan list anak sama-sama berbentuk doubly linked list dengan pointer first dan last, dan setiap elemen induk menyimpan list anaknya sendiri pada field lanak. Pada multilist.h dilakukan beberapa penyesuaian agar dapat dikompilasi di C++: tipe boolean diganti bool, tipe list pada printInfo dan nbList diganti listinduk, dan field info pada elemen induk memakai infotypeinduk. Fungsi dealokasi pada induk juga membebaskan seluruh anaknya terlebih dahulu sehingga penghapusan induk tidak menyebabkan memory leak. Fungsi main.cpp menguji insert, pencarian, delete anak, delete induk, dan delAll.
 
 ### 2. ADT Queue Array – Alternatif 2 (Head Bergerak, Tail Bergerak)
 
@@ -1514,14 +1514,14 @@ int main() {
 ### Output Unguided 2 :
 
 ##### Output 1
-![Screenshot Output Unguided 2_1](https://github.com/ahmassaid/laprak_strukturdata/blob/main/MODUL8/UNGUIDED2/output_unguided2.png)
+![Screenshot Output Unguided 2_1](https://github.com/ahmassaid/laprak_strukturdata/blob/main/MODUL13/UNGUIDED3/output_unguided3.png)
 
-Program ini mengimplementasikan queue statis dengan mekanisme Alternatif 2, yaitu head dan tail sama-sama bergerak. Saat dequeue, head dinaikkan sehingga elemen pertama tidak diakses lagi. Queue kosong ditandai dengan head = -1 dan tail = -1. Pada output, terlihat head bergerak maju setiap kali dequeue dilakukan, dan tail bergerak maju saat enqueue. Tidak ada pergeseran elemen sehingga operasi lebih efisien.
+Program ini mengimplementasikan ADT Circular Linked List dengan info bertipe mahasiswa (nama, nim, jenis kelamin, ipk). List hanya memiliki pointer First, sehingga untuk mengakses elemen terakhir dilakukan penelusuran sampai next elemen tersebut sama dengan First. Pada insertFirst dan insertLast, jika list kosong maka elemen baru menunjuk dirinya sendiri. Pada deleteFirst, deleteAfter, dan deleteLast terdapat penanganan khusus untuk list dengan satu elemen dan untuk pembaruan First jika elemen pertama yang dihapus. Fungsi findElm mencari berdasarkan nim dan mengembalikan Nil jika tidak ditemukan. Fungsi createData disediakan pada main.cpp untuk mengalokasikan elemen dengan info sesuai input.
 
 ## Kesimpulan
-Dari praktikum Modul 8 ini dapat disimpulkan bahwa queue adalah struktur data linear yang menerapkan prinsip FIFO, yaitu elemen yang pertama masuk akan pertama keluar. Queue dapat diimplementasikan menggunakan linked list maupun array. Pada representasi linked list, queue terdiri dari pointer head dan tail, serta operasi utama seperti insert, deQueue, findElm, dan delAll. Pada representasi array, terdapat tiga alternatif mekanisme: Alternatif 1 dengan head diam dan tail bergerak (menggeser elemen saat dequeue), Alternatif 2 dengan head dan tail bergerak (tanpa pergeseran), dan Alternatif 3 dengan head dan tail berputar (circular buffer). Setiap mekanisme memiliki kelebihan dan kekurangan tergantung kebutuhan efisiensi dan kapasitas. Pemahaman manajemen indeks head dan tail sangat penting agar operasi enqueue dan dequeue berjalan benar.
+Dari praktikum Modul 13 ini dapat disimpulkan bahwa Multi Linked List adalah kumpulan list yang saling berhubungan, terdiri dari list induk dan list anak, dengan setiap elemen induk memiliki list anaknya sendiri. Operasi insert dan delete pada anak memerlukan pencarian induk terlebih dahulu, sedangkan penghapusan induk harus diikuti penghapusan seluruh anaknya agar tidak terjadi memory leak. Selain itu, Circular Linked List merupakan list yang elemen terakhirnya menunjuk kembali ke elemen pertama, sehingga penelusuran dan operasi insert maupun delete harus memperhatikan kasus list kosong, list dengan satu elemen, dan perubahan First. Pemahaman pengelolaan pointer pada kedua struktur ini sangat penting agar operasi list berjalan benar.
 
 ## Referensi
 [1] Triase. (2020). Diktat Edisi Revisi : STRUKTUR DATA. Medan: UNIVERSTAS ISLAM NEGERI SUMATERA UTARA MEDAN. 
 <br>[2] Indahyati, Uce., Rahmawati Yunianita. (2020). "BUKU AJAR ALGORITMA DAN PEMROGRAMAN DALAM BAHASA C++". Sidoarjo: Umsida Press. Diakses pada 10 Maret 2024 melalui https://doi.org/10.21070/2020/978-623-6833-67-4.
-<br>[3] Tim Laboratorium Struktur Data. (2024). Modul 8 QUEUE.
+<br>[3] Tim Laboratorium Struktur Data. (2024). Modul 13 MULTI LINKED LIST.
